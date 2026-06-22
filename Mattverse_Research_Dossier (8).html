@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile App Business Opportunities — Dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Big+Shoulders+Display:wght@600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14151a;
+  --ink-2:#1d1f26;
+  --paper:#ece7d8;
+  --paper-2:#f4f0e4;
+  --vermilion:#ff4533;
+  --teal:#28d6c4;
+  --yellow:#ffc93c;
+  --line:#0e0f12;
+  --grey:#8b8d96;
+  --display: "Big Shoulders Display", sans-serif;
+  --burst: "Bangers", cursive;
+  --body: "Source Serif 4", serif;
+  --mono: "Space Mono", monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);scroll-behavior:smooth;}
+img{max-width:100%;}
+
+.halftone{
+  position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.05;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+/* ---- Rail nav ---- */
+.rail{
+  position:fixed; left:0; top:0; height:100vh; width:64px; z-index:50;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+  border-right:1px solid #2a2c34;
+}
+.rail a{
+  writing-mode: vertical-rl; text-orientation:mixed;
+  font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--grey);
+  text-decoration:none; padding:6px 0; border-left:2px solid transparent;
+}
+.rail a.active, .rail a:hover{ color:var(--yellow); border-left-color:var(--vermilion); }
+
+main{ margin-left:64px; }
+@media (max-width:680px){ .rail{display:none;} main{margin-left:0;} }
+
+section{ padding:90px 8vw 70px; position:relative; }
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--vermilion); margin-bottom:14px; display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before{ content:""; width:22px; height:2px; background:var(--vermilion); display:inline-block; }
+
+h1,h2,h3{ font-family:var(--display); font-weight:800; text-transform:uppercase; line-height:1.02; margin:0 0 18px; letter-spacing:.01em;}
+h2{ font-size:clamp(32px,5vw,58px); }
+h3{ font-size:clamp(20px,2.4vw,28px); color:var(--yellow); }
+p{ font-size:17px; line-height:1.65; color:#d8d4c4; max-width:760px; }
+a{ color:var(--teal); }
+
+/* ---- HERO ---- */
+.hero{ min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding-top:0; }
+.hero .cover{
+  border:3px solid var(--paper); padding:50px 6vw; position:relative;
+  background: linear-gradient(180deg, var(--ink-2), var(--ink));
+}
+.hero .stamp{
+  position:absolute; top:30px; right:34px; font-family:var(--burst); color:var(--vermilion);
+  font-size:22px; border:3px solid var(--vermilion); border-radius:50%; width:96px; height:96px;
+  display:flex; align-items:center; justify-content:center; text-align:center; transform:rotate(8deg); line-height:1.1;
+}
+.hero h1{ font-size:clamp(40px,8vw,108px); margin:18px 0 6px; }
+.hero .sub{ font-family:var(--mono); color:var(--grey); font-size:14px; letter-spacing:.06em; }
+.hero .byline{ margin-top:30px; font-family:var(--mono); font-size:13px; color:var(--paper); }
+.hero .files{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
+.filetag{ font-family:var(--mono); font-size:12px; border:1px solid #44464f; padding:6px 12px; color:var(--grey); }
+
+/* ---- Panel (comic-bordered card) ---- */
+.panel{
+  background:var(--paper); color:var(--line); border:3px solid var(--line);
+  padding:38px 5vw 44px; margin:34px 0; box-shadow: 9px 9px 0 #0008;
+}
+.panel.tilt{ transform:rotate(-.35deg); }
+.panel.tilt2{ transform:rotate(.3deg); }
+.panel h3{ color:var(--vermilion); }
+.panel p{ color:#33333a; }
+.gutter{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:#777; border-bottom:2px solid var(--line); padding-bottom:8px; margin-bottom:22px;
+}
+.logo-row{ display:flex; align-items:center; gap:18px; }
+.mv-logo{ width:64px; height:64px; flex:0 0 auto; }
+.logo-row h2{ margin:0; }
+
+/* ---- Burst stat badge (signature) ---- */
+.burst-row{ display:flex; gap:26px; flex-wrap:wrap; margin:26px 0 8px; }
+.burst{
+  width:140px; height:140px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; flex:0 0 auto;
+}
+.burst svg{ position:absolute; inset:0; width:100%; height:100%; }
+.burst .num{ font-family:var(--burst); font-size:26px; color:var(--line); z-index:1; text-align:center; line-height:1; }
+.burst .lab{ font-family:var(--mono); font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:#444; z-index:1; margin-top:2px; }
+
+/* ---- Lists ---- */
+ul.kv{ list-style:none; margin:0; padding:0; }
+ul.kv li{ padding:9px 0; border-bottom:1px dashed #b9b2a0; font-size:15px; color:#33333a; }
+ul.kv li b{ color:var(--line); }
+
+/* ---- Tools table ---- */
+table{ width:100%; border-collapse:collapse; margin-top:14px; font-size:14.5px; }
+th,td{ text-align:left; padding:12px 14px; border-bottom:1px solid #c8c1ac; vertical-align:top; }
+th{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#555; border-bottom:2px solid var(--line); }
+td{ color:#33333a; }
+.badge-yes{ font-family:var(--mono); font-size:11px; background:var(--vermilion); color:#fff; padding:3px 8px; border-radius:2px; }
+.badge-no{ font-family:var(--mono); font-size:11px; background:#cfc8b4; color:#555; padding:3px 8px; border-radius:2px; }
+
+/* ---- two col ---- */
+.cols{ display:grid; grid-template-columns:1.1fr .9fr; gap:40px; }
+@media (max-width:780px){ .cols{ grid-template-columns:1fr; } }
+
+/* compare table — lives inside light paper panels */
+.compare-wrap{ overflow-x:auto; }
+.compare{ width:100%; border-collapse:collapse; margin-top:10px; min-width:560px; }
+.compare th, .compare td{ border:1px solid #b9b2a0; padding:11px 13px; font-size:14px; color:#33333a; background:#fbf9f2; }
+.compare th{ font-family:var(--mono); text-transform:uppercase; font-size:11px; letter-spacing:.06em; color:#f4f0e4; background:#14151a; }
+.compare td.highlight{ color:#a8401f; font-weight:800; background:#f6e6b8; }
+
+footer{ padding:60px 8vw 90px; text-align:center; }
+footer p{ margin:24px auto 0; font-family:var(--mono); font-size:12px; color:var(--grey); }
+.report-btn{
+  display:inline-block; font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink); background:var(--yellow); border:3px solid var(--paper); padding:16px 30px;
+  text-decoration:none; box-shadow:6px 6px 0 var(--vermilion); transition:transform .15s ease, box-shadow .15s ease;
+}
+.report-btn:hover{ transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--vermilion); }
+</style>
+</head>
+<body>
+<div class="halftone"></div>
+
+<nav class="rail" id="rail">
+  <a href="#cover">COVER</a>
+  <a href="#tools">FILE 00 — TOOLS</a>
+  <a href="#duolingo">FILE 01 — DUOLINGO</a>
+  <a href="#webtoon">FILE 02 — WEBTOON</a>
+  <a href="#strava">FILE 03 — STRAVA</a>
+  <a href="#mattverse">PITCH 01 — MATTVERSE</a>
+  <a href="#mattlife">PITCH 02 — MATTLIFE</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="cover">
+  <div class="cover">
+    <div class="stamp">EXHIBIT<br>2026</div>
+    <div class="eyebrow">Research Dossier</div>
+    <h1>Mobile App<br>Business<br>Opportunities</h1>
+    <div class="sub">THREE REVENUE-GENERATING APPS, REVERSE-ENGINEERED — TWO NEW CONCEPTS, PROPOSED</div>
+    <div class="byline">Submitted by Jeric Matthew Acosta &nbsp;·&nbsp; June 2026</div>
+    <div class="files">
+      <span class="filetag">FILE 01 — DUOLINGO</span>
+      <span class="filetag">FILE 02 — WEBTOON</span>
+      <span class="filetag">FILE 03 — STRAVA</span>
+      <span class="filetag">PITCH 01 — MATTVERSE</span>
+      <span class="filetag">PITCH 02 — MATTLIFE</span>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="eyebrow">Section 1</div>
+  <h2>Tools of the Investigation</h2>
+  <p>Six AI tools, each pulled for a different kind of signal — some for surfacing what Google can't, others for structuring what's already on the table.</p>
+
+  <div class="panel tilt">
+    <div class="gutter">TOOL LOG — NON-SERP FLAG</div>
+    <table>
+      <tr><th>Tool</th><th>Purpose</th><th>Non‑SERP?</th></tr>
+      <tr><td><b>ChatGPT</b></td><td>Deep research and contextual insight, with clear summarization of revenue, market trends and user behavior.</td><td><span class="badge-yes">YES</span></td></tr>
+      <tr><td><b>Claude</b></td><td>Structured analysis — cross-referencing data and organizing research into accurate findings.</td><td><span class="badge-no">NO</span></td></tr>
+      <tr><td><b>Gemini</b></td><td>Optimized web-scraping; cross-references revenue data and validates findings across the web.</td><td><span class="badge-no">NO</span></td></tr>
+      <tr><td><b>Elicit</b></td><td>Extracts key findings from multiple academic studies and sources.</td><td><span class="badge-yes">YES</span></td></tr>
+      <tr><td><b>Perplexity AI</b></td><td>Comprehensible summaries with fast, transparent sourcing.</td><td><span class="badge-yes">YES</span></td></tr>
+      <tr><td><b>Quillbot</b></td><td>Writing assistant — adds structured clarity without altering original context.</td><td><span class="badge-yes">YES</span></td></tr>
+    </table>
+  </div>
+
+  <div class="panel tilt2">
+    <div class="gutter">SOURCES — INCLUDING NON-GOOGLE PLATFORMS</div>
+    <div class="cols">
+      <div>
+        <h3>Duolingo</h3>
+        <ul class="kv">
+          <li>Stock Analysis — DUOL revenue, 2019–2026</li>
+          <li>App Store listing, 2026</li>
+          <li>Lingosteve commentary on gamified habit loops</li>
+        </ul>
+      </div>
+      <div>
+        <h3>WEBTOON</h3>
+        <ul class="kv">
+          <li>WEBTOON Entertainment Q4/FY2025 results</li>
+          <li>The Business Research Company — global market reports</li>
+          <li>Journal of Documentation — reader demographics study</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:10px;">
+      <div>
+        <h3>Strava</h3>
+        <ul class="kv">
+          <li>Business of Apps — usage statistics 2026</li>
+          <li>Sacra — revenue, funding & growth</li>
+          <li>Strava Press — 12th Annual Year in Sport report</li>
+          <li>Harvard Digital Innovation & Transformation case study</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why these matter</h3>
+        <p style="font-size:14.5px;">Public filings anchor the hard numbers; founder commentary and trend reports (Lingosteve, Strava Press, academic reader studies) fill in the "why it's sticky" that a Google snippet never surfaces.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DUOLINGO -->
+<section id="duolingo">
+  <div class="eyebrow">Section 2 · File 01</div>
+  <h2>Duolingo</h2>
+  <p>A language-learning app that treats fluency like a daily game — streaks, XP and reminders standing in for textbooks.</p>
+
+  <div class="panel tilt">
+    <div class="gutter">CASE FILE — DUOLINGO</div>
+    <div class="burst-row">
+      <div class="burst">
+        <svg viewBox="0 0 100 100"><polygon points="50,2 61,22 84,15 78,38 100,50 78,62 84,85 61,78 50,98 39,78 16,85 22,62 0,50 22,38 16,15 39,22" fill="#ffc93c" stroke="#14151a" stroke-width="2"/></svg>
+        <div class="num">$1.0B+</div><div class="lab">ARR proxy</div>
+      </div>
+      <div class="burst">
+        <svg viewBox="0 0 100 100"><polygon points="50,2 61,22 84,15 78,38 100,50 78,62 84,85 61,78 50,98 39,78 16,85 22,62 0,50 22,38 16,15 39,22" fill="#28d6c4" stroke="#14151a" stroke-width="2"/></svg>
+        <div class="num">~$87M</div><div class="lab">MRR proxy / mo</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Why it sticks</h3>
+        <p>Fast, low-friction onboarding gets users into a lesson before they can lose interest. Streaks, energy limits and "edutainment" framing turn language study into a daily habit rather than homework.</p>
+        <h3>Monetization &amp; paywall</h3>
+        <ul class="kv">
+          <li>Freemium, ad-supported free tier</li>
+          <li><b>Super Duolingo</b> — family & Max plans</li>
+          <li><b>Duolingo Max</b> — AI conversation & explanation tools, gated</li>
+          <li>Duolingo English Test as a side revenue line</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Who it's for</h3>
+        <p style="font-size:15px;">Casual adult learners, students, and self‑improvement / travel-motivated mobile-first users.</p>
+        <h3>Market outlook</h3>
+        <p style="font-size:15px;">Tailwinds from mobile education, AI-enhanced learning, and a rising global appetite for English proficiency and travel-driven study.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEBTOON -->
+<section id="webtoon">
+  <div class="eyebrow">Section 2 · File 02</div>
+  <h2>WEBTOON</h2>
+  <p>The largest manhwa/manga/comics community on mobile — serialized cliffhangers, coin economies, and a reading experience built for vertical thumbs.</p>
+
+  <div class="panel tilt2">
+    <div class="gutter">CASE FILE — WEBTOON</div>
+    <div class="burst-row">
+      <div class="burst">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#ff4533" stroke="#14151a" stroke-width="2"/></svg>
+        <div class="num">$1.38B</div><div class="lab">FY2025 revenue</div>
+      </div>
+      <div class="burst">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#ffc93c" stroke="#14151a" stroke-width="2"/></svg>
+        <div class="num">~$115M</div><div class="lab">MRR proxy / mo</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Why it sticks</h3>
+        <p>Cliffhangers and frequent updates drive repeat visits; dynamic background music turns reading into something closer to an immersive performance than a static panel scroll.</p>
+        <h3>Monetization &amp; paywall</h3>
+        <ul class="kv">
+          <li>Coin bundles for premium / advance-access chapters</li>
+          <li>Super Like creator-support program</li>
+          <li>Advertising + IP adaptation revenue at the company level</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Who it's for</h3>
+        <p style="font-size:15px;">Mobile-first readers 18–33, fandom communities around romance, fantasy and action — plus creators seeking distribution.</p>
+        <h3>Market outlook</h3>
+        <p style="font-size:15px;">Global webtoon market projected from ~$10.75B (2025) toward $36–49B by 2030–31, at a 27%+ CAGR.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRAVA -->
+<section id="strava">
+  <div class="eyebrow">Section 2 · File 03</div>
+  <h2>Strava</h2>
+  <p>A social network for digital tracking of sports — kudos and leaderboards turning solo workouts into a shared performance.</p>
+
+  <div class="panel tilt">
+    <div class="gutter">CASE FILE — STRAVA</div>
+    <div class="burst-row">
+      <div class="burst">
+        <svg viewBox="0 0 100 100"><polygon points="50,2 61,22 84,15 78,38 100,50 78,62 84,85 61,78 50,98 39,78 16,85 22,62 0,50 22,38 16,15 39,22" fill="#28d6c4" stroke="#14151a" stroke-width="2"/></svg>
+        <div class="num">~$500M</div><div class="lab">Annual revenue</div>
+      </div>
+      <div class="burst">
+        <svg viewBox="0 0 100 100"><polygon points="50,2 61,22 84,15 78,38 100,50 78,62 84,85 61,78 50,98 39,78 16,85 22,62 0,50 22,38 16,15 39,22" fill="#ff4533" stroke="#14151a" stroke-width="2"/></svg>
+        <div class="num">~$42M</div><div class="lab">MRR proxy / mo</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Why it sticks</h3>
+        <p>14B+ kudos given and 180M+ users logging activity in a single year — the social feedback loop keeps athletes returning to give attention as much as to log their own miles.</p>
+        <h3>Monetization &amp; paywall</h3>
+        <ul class="kv">
+          <li>Freemium — premium subscription is ~90% of revenue (Sacra)</li>
+          <li>Gated: detailed analytics, advanced routes, training tools</li>
+          <li>Free tier stays genuinely useful — upgrade is for serious athletes</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Who it's for</h3>
+        <p style="font-size:15px;">Runners, cyclists, hikers and swimmers; millennials are nearly half of cyclist users, Gen Z is the fastest-growing segment.</p>
+        <h3>Market outlook</h3>
+        <p style="font-size:15px;">195M+ registered users across 185+ countries, lifted by wearables and community-driven training trends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATTVERSE -->
+<section id="mattverse">
+  <div class="eyebrow">Section 3 · Pitch 01 — Primary</div>
+  <div class="logo-row">
+    <svg class="mv-logo" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#ffc93c" stroke-width="3"/>
+      <ellipse cx="60" cy="60" rx="46" ry="16" fill="none" stroke="#28d6c4" stroke-width="2.5"/>
+      <ellipse cx="60" cy="60" rx="16" ry="46" fill="none" stroke="#ff4533" stroke-width="2.5"/>
+      <circle cx="60" cy="60" r="7" fill="#ff4533"/>
+      <circle cx="29" cy="42" r="3" fill="#28d6c4"/>
+      <circle cx="95" cy="78" r="3" fill="#ffc93c"/>
+      <circle cx="88" cy="30" r="2.2" fill="#f4f0e4"/>
+    </svg>
+    <h2>Mattverse</h2>
+  </div>
+  <p>Duolingo's habit loop meets WEBTOON's storytelling meets Strava's social fabric — a global, multilingual feed where everyday life becomes a comic.</p>
+
+  <div class="panel tilt2">
+    <div class="gutter">PITCH FILE — MATTVERSE</div>
+    <p>Users share daily life updates — text, photo, or voice — and AI instantly renders each one as a WEBTOON-style comic panel on a global feed. Real-time auto-translation removes the language wall, so a story posted in Manila lands just as naturally in São Paulo or Lagos. XP, streaks, kudos and leaderboards (borrowed from Duolingo and Strava) keep the loop daily.</p>
+
+    <h3>Why it's valuable</h3>
+    <p>English-first platforms like Instagram and TikTok leave billions out of real cross-cultural connection. The global gamification market — $19.4B in 2025, heading to $92.5B by 2030 at 26% CAGR — confirms the mechanics underneath Mattverse are among the fastest-growing in consumer apps.</p>
+
+    <div class="compare-wrap">
+      <table class="compare">
+        <tr><th>Dimension</th><th>Duolingo</th><th>WEBTOON</th><th>Strava</th><th>Mattverse</th></tr>
+        <tr><td>Core loop</td><td>Language lessons</td><td>Read comics</td><td>Log workouts</td><td class="highlight">Share life journeys</td></tr>
+        <tr><td>Language access</td><td>Teaches languages</td><td>English-dominant</td><td>English-dominant</td><td class="highlight">Real-time multilingual</td></tr>
+        <tr><td>Content format</td><td>Structured lessons</td><td>Serialized comics</td><td>Activity stats</td><td class="highlight">AI-generated comic life stories</td></tr>
+        <tr><td>ARR (2025)</td><td>~$1.04B</td><td>~$1.38B</td><td>~$500M</td><td>—</td></tr>
+      </table>
+    </div>
+
+    <div class="cols" style="margin-top:28px;">
+      <div>
+        <h3>Build &amp; revenue case</h3>
+        <p style="font-size:15px;">A single engineer could ship the core loop — posting, AI comic rendering, auto-translation, gamification, social feed — in <b>8–12 weeks with Claude Code</b>, which absorbs the boilerplate (auth, API integration).</p>
+      </div>
+      <div>
+        <table>
+          <tr><th>Metric</th><th>Conservative</th><th>Moderate</th></tr>
+          <tr><td>MAU</td><td>5M</td><td>15M</td></tr>
+          <tr><td>Paid conversion</td><td>4%</td><td>6%</td></tr>
+          <tr><td>Paying users</td><td>200K</td><td>900K</td></tr>
+          <tr><td>ARPU</td><td>$6.50/mo</td><td>$7.50/mo</td></tr>
+          <tr><td><b>Projected ARR</b></td><td><b>~$15.6M</b></td><td><b>~$81M</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATTLIFE -->
+<section id="mattlife">
+  <div class="eyebrow">Section 3 · Pitch 02 — Secondary</div>
+  <h2>MattLife</h2>
+  <p>WEBTOON's serialized hook applied to Strava's progress-tracking — every milestone becomes the next chapter in your own comic.</p>
+
+  <div class="panel tilt">
+    <div class="gutter">PITCH FILE — MATTLIFE</div>
+    <p>Set a goal, get a custom story premise and visual style. Every logged update — a run, a chapter written, a pound lost — becomes a dramatic comic panel. Strava-style streaks and badges drive the progress layer; WEBTOON's vertical-scroll format carries the storytelling.</p>
+
+    <h3>Why it's valuable</h3>
+    <p>Half of habit-tracker users quit within 30 days from lack of motivation. Making a missed day feel like an unfinished chapter — not just a broken streak — borrows WEBTOON's cliffhanger effect for real-life goals. The personal goal-setting market ($2.5B → $8B by 2033) and habit-tracking market ($13.06B → $50.21B by 2035) are both growing fast, and no existing habit app combines AI visual storytelling with progress tracking.</p>
+
+    <div class="compare-wrap">
+      <table class="compare">
+        <tr><th>Dimension</th><th>WEBTOON</th><th>Strava</th><th>Habit apps</th><th>MattLife</th></tr>
+        <tr><td>Core loop</td><td>Read comics</td><td>Log workouts</td><td>Log habits</td><td class="highlight">Log goals → generate comic</td></tr>
+        <tr><td>Emotional hook</td><td>Cliffhangers</td><td>Community & competition</td><td>Streaks</td><td class="highlight">Your life is the plot</td></tr>
+        <tr><td>Personalization</td><td>Low</td><td>Moderate</td><td>Moderate</td><td class="highlight">High</td></tr>
+      </table>
+    </div>
+
+    <div class="cols" style="margin-top:28px;">
+      <div>
+        <h3>Build &amp; revenue case</h3>
+        <p style="font-size:15px;">Faster than Mattverse — <b>6–10 weeks with Claude Code</b>, since it skips multilingual translation. Comic generation leans on prompt engineering against existing image APIs, well-suited to a solo build.</p>
+      </div>
+      <div>
+        <table>
+          <tr><th>Metric</th><th>Conservative</th><th>Moderate</th></tr>
+          <tr><td>MAU</td><td>3M</td><td>10M</td></tr>
+          <tr><td>Paid conversion</td><td>5%</td><td>7%</td></tr>
+          <tr><td>Paying users</td><td>150K</td><td>700K</td></tr>
+          <tr><td>ARPU</td><td>$6.00/mo</td><td>$6.99/mo</td></tr>
+          <tr><td><b>Projected ARR</b></td><td><b>~$10.8M</b></td><td><b>~$58.7M</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="report-btn" href="1_Acosta_Jeric.pdf" target="_blank" rel="noopener">View Full Research Report (PDF) →</a>
+  <p>END OF DOSSIER — MOBILE APP BUSINESS OPPORTUNITIES · JERIC MATTHEW ACOSTA · JUNE 2026</p>
+</footer>
+
+</main>
+
+<script>
+const links = document.querySelectorAll('.rail a');
+const sections = document.querySelectorAll('main section');
+function onScroll(){
+  let current = sections[0].id;
+  sections.forEach(s=>{
+    if (window.scrollY + 140 >= s.offsetTop) current = s.id;
+  });
+  links.forEach(l=>l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+document.addEventListener('scroll', onScroll);
+onScroll();
+</script>
+</body>
+</html>
